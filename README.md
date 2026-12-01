@@ -133,6 +133,18 @@ python generate_html.py src/対象ファイル名.md
 
 実行後、`HTML/` 配下に同名の `.html` ファイルが出力されます。HTMLとWord・PPTXは同じMarkdown画像記法を使うため、確認済みの図版が共通して反映されます。
 
+### 4. 目次ポータル SPA（`index.html`）の生成・更新
+
+`src/`（現行正本）、`src_202605原本/`（改訂前原本）、`materials/`（説明資材画像）、`images/optimized/`、および生成済みの `HTML/`・`PDF/`・`docx/`・`pptx/` を自動スキャンし、病院PC等でも完全オフラインで閲覧・検索・印刷できる目次 SPA（`index.html`）を生成します。
+
+```bash
+python3 build_portal.py
+```
+
+- **閲覧・検索**: ブラウザで `index.html` を直接開くだけで動作します（Python不要・外部通信なし）。
+- **説明資材の追加**: `materials/` 配下の部位別フォルダ（`01_耳/` ～ `05_麻酔・検査・その他/`）に画像（PNG/JPG/WebP/SVG）を配置して `build_portal.py` を再実行すると自動反映されます。詳細は `materials/README.md` を参照してください。
+- **一時読み込み**: 病院PC等では、画面上の「画像・文書を一時追加」「フォルダ読込」やドラッグ＆ドロップにより、Pythonなしで手元の画像や Markdown をその場に表示・印刷することも可能です。
+
 ## 改訂時の基本フロー
 
 1. Obsidian 側の根拠メモ、既存 Markdown、必要なガイドラインを確認する。
