@@ -97,7 +97,7 @@ def classify_document(filename: str, title: str, snippet: str) -> str:
     """ファイル名・タイトル・本文先頭から部位別カテゴリを自動判定する。"""
     target = f"{filename} {title}"
     # 明確な癌・腫瘍を先に分類（甲状腺・耳下腺・顎下腺など部位固有の良性疾患は部位側へ）
-    if any(k in target for k in ["癌", "脂肪腫", "軟口蓋腫瘍", "舌腫瘍", "鼻前庭腫瘤"]):
+    if any(k in target for k in ["癌", "脂肪腫", "軟口蓋腫瘍", "舌腫瘍"]):
         return "頭頸部腫瘍・癌"
     if any(k in target for k in ["頸部", "頚", "甲状腺", "副甲状腺", "唾液", "唾石", "耳下腺", "顎下腺", "ガマ腫", "リンパ管腫", "気管切開", "リンパ節", "CNB", "コア針"]):
         return "頸部・甲状腺・唾液腺"
